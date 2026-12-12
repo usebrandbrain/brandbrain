@@ -1,6 +1,6 @@
 ---
 name: brandbrain
-description: "Use the BrandBrain MCP (`brandbrain`) to fetch brand kits (get_brand, search_brands), pull complete design systems in DESIGN.md / CSS / Tailwind / DTCG format (get_brand_design_system), inspect captured desktop/mobile/dark-mode UI screens (get_brand_screens), crawl websites (start_brand_collection, get_brand_collection, trace_brand_crawl, get_agent_status), and generate on-brand images or videos (generate_image with a price cap, get_generation, list_images, get_image, upscale_image, generate_video). Read references/advanced.md only for icon sets, transparent or SVG packs, multi-step graphs and downstream retries."
+description: "Use the BrandBrain MCP (`brandbrain`) to fetch brand kits (get_brand, search_brands), pull complete design systems in DESIGN.md / CSS / Tailwind / DTCG format (get_brand_design_system), inspect captured desktop/mobile/dark-mode UI screens (get_brand_screens), crawl websites (start_brand_crawl, trace_brand_crawl, get_agent_status; plus start_brand_collection / get_brand_collection on local or operator setups), and generate on-brand images or videos (generate_image with a price cap, get_generation, list_images, get_image, upscale_image, generate_video). Read references/advanced.md only for icon sets, transparent or SVG packs, multi-step graphs and downstream retries."
 ---
 
 # BrandBrain
@@ -16,8 +16,8 @@ When asked to pull a brand's design system and UI screens (or build UI matching 
    - Other `format` values: `"spec"` (structured JSON, default), `"css"` (CSS custom properties), `"tailwind"` (Tailwind theme snippet), `"dtcg"` (W3C Design Tokens JSON), `"raw"` (raw evidence).
    - For deep evidence pagination, pass `section` (`palette`, `typography`, `spacing`, `elevation`, `layout`, `motion`, `components`, `tokens`, `icons`, `logos`) with `offset` and optional `recurring: true`.
 3. **Captured UI screens**: `get_brand_screens {"brand":"vercel","screen":"web","page":1,"limit":24}` lists desktop captures (including light/dark variants and auth/settings flows). Use `screen: "mobile"` or `"all"`, or `motion: true` for scroll/transition videos and GIFs.
-4. **Crawl a new or stale website**: If the brand is missing or needs a fresh capture, call `start_brand_collection {"url":"https://photon.codes/","profile":"standard","colorScheme":"both"}` (profiles: `quick`, `standard`, `site`, `design`), poll `get_brand_collection {"id":"…"}` until complete, and return the `/brands/<slug>`, `/screens`, and `/design-system` links.
-   - Use `list_brand_collections`, `get_agent_status`, and `trace_brand_crawl` to inspect active crawls, worker health, and collection logs.
+4. **Crawl a new or stale website**: If the brand is missing or needs a fresh capture, call `start_brand_crawl {"url":"https://photon.codes/","profile":"standard","colorScheme":"both"}` (works on hosted and local MCP; profiles: `quick`, `standard`, `site`, `design`), track progress with `trace_brand_crawl {"jobId":"…"}` and `get_agent_status {}`, and return the `/brands/<slug>`, `/screens`, and `/design-system` links.
+   - Local stdio and authorized operator setups also expose `start_brand_collection`, `get_brand_collection`, and `list_brand_collections` for direct Playwright collection runs.
 
 ## 2. Make an image
 

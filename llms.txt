@@ -45,9 +45,9 @@ Once connected to the `brandbrain` MCP server, execute these calls in order for 
 
 4. **If the brand is missing or stale — trigger a fresh full crawl**
    ```json
-   start_brand_collection {"url": "https://photon.codes/", "profile": "standard", "colorScheme": "both"}
+   start_brand_crawl {"url": "https://photon.codes/", "profile": "standard", "colorScheme": "both"}
    ```
-   Poll `get_brand_collection {"id": "<32-hex-id>"}` until complete. Profiles: `quick`, `standard` (default), `site`, `design`.
+   Monitor progress with `trace_brand_crawl {"jobId": "<job-id>"}` and `get_agent_status {}`. Profiles: `quick`, `standard` (default), `site`, `design`. *(Local stdio / operator MCP also exposes `start_brand_collection` / `get_brand_collection`.)*
 
 ---
 
@@ -147,11 +147,10 @@ For stdio-only clients, replace `"url"` with `"command": "npx", "args": ["-y", "
 - `get_brand_screens` — List captured desktop, mobile, light/dark, sign-in/settings flow, and motion screens (served via Cloudflare R2 + Edge Cache).
 
 ### Website Crawls, Agent Status & Tracing
-- `start_brand_collection` — Crawl a public website URL for brand assets, desktop/mobile/sign-in screens (`colorScheme: "auto" | "light" | "dark" | "both"`), and design tokens.
-- `get_brand_collection` — Poll collection job progress, capture counts, publish state, and `/brands/<slug>` links.
-- `list_brand_collections` — List recent screen & design-system collection runs.
-- `get_agent_status` — Inspect cloud agent fleet, local worker status, and collection service health.
+- `start_brand_crawl` — Trigger a full cloud-to-agent crawl for any public website URL (brand assets, desktop/mobile/dark-mode screens via `colorScheme: "auto" | "light" | "dark" | "both"`, and `DESIGN.md` tokens). Works on both hosted `https://api.brandbrain.dev/mcp` and local stdio.
 - `trace_brand_crawl` — Trace a discovery crawl and paired screen/design-system capture by `jobId`, `brand`, or `url`.
+- `get_agent_status` — Inspect cloud agent fleet, local worker status, and collection service health.
+- `start_brand_collection` / `get_brand_collection` / `list_brand_collections` — Direct local Playwright collection service tools (available on local stdio MCP and operator-allowlisted hosted accounts).
 
 ### Studio Image & Video Generation (Explicit Spend Caps)
 - `generate_image` — Paid. Generate 1–4 brand images with an explicit `max_cost_usd` cap (always confirm `max_cost_usd` with the user first).

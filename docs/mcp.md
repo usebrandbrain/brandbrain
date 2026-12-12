@@ -128,7 +128,7 @@ Using the BrandBrain MCP (`https://api.brandbrain.dev/mcp`), pull the full brand
 1. Call `get_brand` with `{"slug": "vercel"}` for logos, metadata, and canonical links.
 2. Call `get_brand_design_system` with `{"brand": "vercel", "format": "design_md"}` (and `format: "css"` or `"tailwind"` when writing styles) for the complete DESIGN.md tokens, typography, spacing, elevation, motion, and component patterns.
 3. Call `get_brand_screens` with `{"brand": "vercel", "screen": "web", "page": 1, "limit": 24}` (and `screen: "mobile"` if needed) to inspect the captured light/dark screens and core flows.
-4. If the brand isn't in BrandBrain yet, call `start_brand_collection` with `{"url": "https://...", "profile": "standard", "colorScheme": "both"}` and poll `get_brand_collection` until complete.
+4. If the brand isn't in BrandBrain yet, call `start_brand_crawl` with `{"url": "https://...", "profile": "standard", "colorScheme": "both"}` and track progress with `trace_brand_crawl` (local stdio / operator setups also expose `start_brand_collection` + `get_brand_collection`).
 ```
 
 ---
@@ -153,7 +153,8 @@ Using the BrandBrain MCP (`https://api.brandbrain.dev/mcp`), pull the full brand
 
 | Tool | Purpose | Example Arguments |
 | --- | --- | --- |
-| `start_brand_collection` | Crawl a public website URL (or brand slug) for brand discovery + desktop/mobile/sign-in screens (`colorScheme`: `auto`/`light`/`dark`/`both`) + design system | `{"url":"https://photon.codes/","profile":"standard","colorScheme":"both"}` |
+| `start_brand_crawl` | Trigger a full cloud-to-agent crawl for any public website URL (brand assets + desktop/mobile/dark-mode screens + design system) on hosted or local MCP | `{"url":"https://photon.codes/","profile":"standard","colorScheme":"both"}` |
+| `start_brand_collection` | Direct local/operator Playwright screen & design-system collection run (local stdio or `BRAND_COLLECTION_OPERATOR_ACCOUNTS`) | `{"url":"https://photon.codes/","profile":"standard","colorScheme":"both"}` |
 | `get_brand_collection` | Poll crawl status, capture counts, publish state, and direct `/brands/<slug>` links | `{"id":"<32-hex-collection-id>"}` |
 | `list_brand_collections` | List recent screen & design-system collection jobs (optionally filtered by brand slug) | `{"brand":"vercel","limit":10}` |
 | `get_agent_status` | Inspect cloud agent fleet, local `BrandBrainAgent` worker/model state, and collection service health | `{"limit":10}` |
@@ -183,6 +184,6 @@ Multi-step graph workflows (icon sets, transparent/SVG packs) use `list_asset_fl
 
 ## Auth, Spend Caps & Caching
 
-- **Hosted OAuth:** Uses browser OAuth (Google + PKCE). Never paste API keys into prompts. Brand catalog, screens, and design-system reads (`get_brand`, `search_brands`, `get_brand_screens`, `get_brand_design_system`) work directly for every signed-in account on `https://api.brandbrain.dev/mcp`; crawl execution tools (`start_brand_collection`, `get_brand_collection`) are enabled locally by default and gated on hosted MCP by `BRAND_COLLECTION_OPERATOR_ACCOUNTS`.
+- **Hosted OAuth:** Uses browser OAuth (Google + PKCE). Never paste API keys into prompts. Brand catalog, screens, design-system reads, and cloud-to-agent crawl/trace tools (`get_brand`, `search_brands`, `get_brand_screens`, `get_brand_design_system`, `start_brand_crawl`, `trace_brand_crawl`, `get_agent_status`) work directly for every signed-in account on `https://api.brandbrain.dev/mcp`; direct Playwright collection daemon tools (`start_brand_collection`, `get_brand_collection`, `list_brand_collections`) are enabled locally by default and gated on hosted MCP by `BRAND_COLLECTION_OPERATOR_ACCOUNTS`.
 - **Spend caps:** Every paid `generate_image` call requires an explicit `max_cost_usd` confirmed by the user. `upscale_image` is always free.
 - **Screen caching:** Captured screenshots and motion media are cached via Cloudflare R2 + Edge Cache (`Cache-Control: public, max-age=31536000, immutable` for content-addressed revisions).

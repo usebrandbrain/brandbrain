@@ -90,7 +90,7 @@ Using the BrandBrain MCP (https://api.brandbrain.dev/mcp), pull the full brand k
 1. Call get_brand {"slug": "vercel"} for logos, metadata, and canonical URLs.
 2. Call get_brand_design_system {"brand": "vercel", "format": "design_md"} (or "css", "tailwind", "dtcg", "spec") for the extracted design tokens, typography, spacing, elevation, motion, and component patterns.
 3. Call get_brand_screens {"brand": "vercel", "screen": "web", "page": 1, "limit": 24} (and screen: "mobile" if needed) to inspect the captured light/dark screens and core user flows.
-4. If the brand is not in BrandBrain yet, call start_brand_collection {"url": "https://...", "profile": "standard", "colorScheme": "both"} and poll get_brand_collection until complete.
+4. If the brand is not in BrandBrain yet, call start_brand_crawl {"url": "https://...", "profile": "standard", "colorScheme": "both"} and trace progress with trace_brand_crawl {"jobId": "..."} until complete.
 ```
 
 ---
