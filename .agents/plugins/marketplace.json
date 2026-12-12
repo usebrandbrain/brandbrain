@@ -1,0 +1,20 @@
+{
+  "name": "brandbrain",
+  "interface": {
+    "displayName": "BrandBrain"
+  },
+  "plugins": [
+    {
+      "name": "brandbrain",
+      "source": {
+        "source": "local",
+        "path": "./plugins/brandbrain"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

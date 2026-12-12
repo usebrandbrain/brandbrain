@@ -1,0 +1,28 @@
+{
+  "name": "brandbrain",
+  "version": "0.3.0",
+  "description": "Fetch brand kits, DESIGN.md design systems, and captured UI screens, crawl websites, and generate on-brand images or videos.",
+  "author": {
+    "name": "BrandBrain",
+    "url": "https://brandbrain.dev"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "BrandBrain",
+    "shortDescription": "Brand kits, design systems, UI screens, crawls, and studio imagery.",
+    "longDescription": "Connect your BrandBrain account to pull DESIGN.md design systems, inspect captured desktop/mobile/dark-mode UI screens, crawl websites, and generate on-brand images and videos.",
+    "developerName": "BrandBrain",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://brandbrain.dev/connect",
+    "brandColor": "#8B5CF6",
+    "defaultPrompt": [
+      "Pull the DESIGN.md design system and captured web screens for vercel from BrandBrain.",
+      "Crawl https://photon.codes/ in BrandBrain and summarize its brand kit, screens, and tokens."
+    ]
+  }
+}

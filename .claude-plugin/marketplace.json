@@ -1,0 +1,16 @@
+{
+  "name": "brandbrain",
+  "owner": {
+    "name": "BrandBrain"
+  },
+  "plugins": [
+    {
+      "name": "brandbrain",
+      "source": "./plugins/brandbrain",
+      "description": "BrandBrain MCP & unified brandbrain skill for design systems, captured screens, website crawls, and studio imagery."
+    }
+  ],
+  "metadata": {
+    "description": "BrandBrain MCP tools and unified brandbrain skill for Claude Code."
+  }
+}

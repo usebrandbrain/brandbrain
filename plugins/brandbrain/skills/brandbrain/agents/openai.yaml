@@ -1,0 +1,4 @@
+interface:
+  display_name: "BrandBrain"
+  short_description: "Fetch brand kits, DESIGN.md tokens, UI screens, crawl sites, and generate brand images"
+  default_prompt: "Use $brandbrain to fetch brand kits (get_brand), design systems (get_brand_design_system with format design_md), and captured screens (get_brand_screens), crawl sites with start_brand_collection, or generate brand images with generate_image (state the price cap first)."

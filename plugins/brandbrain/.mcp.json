@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "brandbrain": {
+      "type": "http",
+      "url": "https://api.brandbrain.dev/mcp"
+    }
+  }
+}

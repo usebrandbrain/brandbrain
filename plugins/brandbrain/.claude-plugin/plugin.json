@@ -1,0 +1,11 @@
+{
+  "name": "brandbrain",
+  "version": "0.3.0",
+  "description": "Fetch brand kits, DESIGN.md design systems, and captured UI screens, crawl websites, and generate on-brand images or videos.",
+  "author": {
+    "name": "BrandBrain",
+    "url": "https://brandbrain.dev"
+  },
+  "homepage": "https://brandbrain.dev/docs/connectors",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,172 @@
+# BrandBrain
+
+> BrandBrain is a brand intelligence platform and hosted MCP server (`brandbrain`) that gives AI coding agents and assistants direct access to verified brand kits, synthesized `DESIGN.md` design systems (colors, typography, spacing, elevation, motion, components, CSS/Tailwind/DTCG tokens), captured desktop/mobile/dark-mode UI screens, website crawls, and studio image/video generation.
+
+- **Hosted MCP Endpoint (Streamable HTTP + Google OAuth PKCE):** `https://api.brandbrain.dev/mcp`
+- **MCP Server & Unified Skill Name:** `brandbrain`
+- **Public Plugin Marketplace & Skills Repo:** https://github.com/usebrandbrain/brandbrain
+- **Add Skill via `npx` (All Agents):** `npx skills add usebrandbrain/brandbrain` (or `npx skills add https://brandbrain.dev`)
+- **Claude Code Marketplace:** `claude plugin marketplace add usebrandbrain/brandbrain && claude plugin install brandbrain@brandbrain`
+- **Agent Skills Discovery Index:** https://brandbrain.dev/.well-known/agent-skills/index.json
+- **Portable Marketplace Bundle (Offline Zip):** https://brandbrain.dev/downloads/brandbrain-plugin.zip
+- **Interactive Setup UI:** https://brandbrain.dev/connect
+- **Full Connection & Onboarding Docs:** https://brandbrain.dev/docs/connectors
+- **Brand Catalog:** https://brandbrain.dev/brands
+
+---
+
+## Single-Shot Recipe: Pull a Design System (`DESIGN.md`) & Captured Screens
+
+Once connected to the `brandbrain` MCP server, execute these calls in order for any brand (e.g. `vercel`, `lumalabs`, `stylemoth`, `rareui`):
+
+1. **Brand kit & logos**
+   ```json
+   get_brand {"slug": "vercel"}
+   ```
+   *(Or pass `{"url": "https://vercel.com"}`, or find a slug with `search_brands {"query": "vercel"}`.)*
+
+2. **Full design system (`DESIGN.md`, CSS, Tailwind, or W3C DTCG tokens)**
+   ```json
+   get_brand_design_system {"brand": "vercel", "format": "design_md"}
+   ```
+   Supported `format` values:
+   - `"design_md"` — drop-in `DESIGN.md` specification ready for UI generation
+   - `"spec"` — structured JSON design system spec (default)
+   - `"css"` — CSS custom properties (`:root` variables)
+   - `"tailwind"` — Tailwind CSS theme extension snippet
+   - `"dtcg"` — W3C Design Tokens Community Group JSON
+   - `"raw"` — raw extracted evidence (or pass `section`: `palette`, `typography`, `spacing`, `elevation`, `layout`, `motion`, `components`, `tokens`, `icons`, `logos` with `offset` and optional `recurring: true`)
+
+3. **Captured UI screens (desktop, mobile, light/dark mode, auth/settings flows, motion)**
+   ```json
+   get_brand_screens {"brand": "vercel", "screen": "web", "page": 1, "limit": 24}
+   ```
+   Filters: `screen: "all" | "web" | "mobile"`, `motion: true` (scroll/transition MP4/GIFs), `page`, `limit`.
+
+4. **If the brand is missing or stale — trigger a fresh full crawl**
+   ```json
+   start_brand_collection {"url": "https://photon.codes/", "profile": "standard", "colorScheme": "both"}
+   ```
+   Poll `get_brand_collection {"id": "<32-hex-id>"}` until complete. Profiles: `quick`, `standard` (default), `site`, `design`.
+
+---
+
+## Quick Connect by Provider / Client (Marketplace, `npx`, or Hosted HTTP)
+
+All clients connect to the same hosted endpoint: **`https://api.brandbrain.dev/mcp`** (browser OAuth with Google + PKCE; no API keys to paste). Install one MCP connection per client.
+
+### `npx` (Skill + MCP)
+```sh
+# Install the unified `brandbrain` skill for Claude Code, Codex, Cursor, Windsurf, VS Code, Antigravity, OpenCode:
+npx skills add usebrandbrain/brandbrain
+# or directly from brandbrain.dev:
+npx skills add https://brandbrain.dev
+
+# Bridge stdio-only MCP clients to the hosted OAuth endpoint:
+npx -y mcp-remote https://api.brandbrain.dev/mcp
+
+# Or run the local stdio MCP server directly (custom per-run spend caps / local backend):
+npx -y brandbrain-flow-orchestrator-mcp
+```
+
+### Claude Code (Marketplace or Hosted HTTP)
+```sh
+# Option 1 — Native GitHub Marketplace (hosted MCP + unified `brandbrain` skill):
+claude plugin marketplace add usebrandbrain/brandbrain
+claude plugin install brandbrain@brandbrain
+
+# Option 2 — Hosted HTTP + npx skill:
+claude mcp add --transport http brandbrain https://api.brandbrain.dev/mcp
+npx skills add usebrandbrain/brandbrain
+# Then run /mcp in Claude Code and sign in with Google
+```
+
+### OpenAI Codex (Marketplace or Hosted HTTP)
+```sh
+# Option 1 — Marketplace install (hosted MCP + unified `brandbrain` skill):
+git clone https://github.com/usebrandbrain/brandbrain.git ~/.brandbrain-marketplace/brandbrain
+codex plugin marketplace add ~/.brandbrain-marketplace/brandbrain
+codex plugin add brandbrain@brandbrain
+
+# Option 2 — Hosted HTTP + npx skill:
+codex mcp add brandbrain --url https://api.brandbrain.dev/mcp
+codex mcp login brandbrain
+npx skills add usebrandbrain/brandbrain
+```
+
+### Claude (Web & Desktop)
+Open **Settings → Connectors → Add custom connector**, name it **BrandBrain**, paste `https://api.brandbrain.dev/mcp`, and authenticate with Google.
+
+### Cursor (`.cursor/mcp.json`)
+```json
+{
+  "mcpServers": {
+    "brandbrain": {
+      "url": "https://api.brandbrain.dev/mcp"
+    }
+  }
+}
+```
+Pair with `npx skills add https://brandbrain.dev`.
+
+### VS Code (`.vscode/mcp.json`)
+```json
+{
+  "servers": {
+    "brandbrain": {
+      "type": "http",
+      "url": "https://api.brandbrain.dev/mcp"
+    }
+  }
+}
+```
+Pair with `npx skills add https://brandbrain.dev`.
+
+### Windsurf / Antigravity / Zed / Any Streamable HTTP MCP Client
+```json
+{
+  "mcpServers": {
+    "brandbrain": {
+      "url": "https://api.brandbrain.dev/mcp"
+    }
+  }
+}
+```
+For stdio-only clients, replace `"url"` with `"command": "npx", "args": ["-y", "mcp-remote", "https://api.brandbrain.dev/mcp"]`.
+
+---
+
+## MCP Tool Reference (`brandbrain`)
+
+### Brand Fetch & Search
+- `get_brand` — Fetch logos, palette, typography, socials, metadata, and BrandBrain links by `slug` or `url`.
+- `search_brands` — Search the BrandBrain catalog by company name, slug, or domain.
+
+### Design Systems & Captured Screens
+- `get_brand_design_system` — Pull synthesized `DESIGN.md`, `spec`, `css`, `tailwind`, `dtcg`, or paginated evidence sections.
+- `get_brand_screens` — List captured desktop, mobile, light/dark, sign-in/settings flow, and motion screens (served via Cloudflare R2 + Edge Cache).
+
+### Website Crawls, Agent Status & Tracing
+- `start_brand_collection` — Crawl a public website URL for brand assets, desktop/mobile/sign-in screens (`colorScheme: "auto" | "light" | "dark" | "both"`), and design tokens.
+- `get_brand_collection` — Poll collection job progress, capture counts, publish state, and `/brands/<slug>` links.
+- `list_brand_collections` — List recent screen & design-system collection runs.
+- `get_agent_status` — Inspect cloud agent fleet, local worker status, and collection service health.
+- `trace_brand_crawl` — Trace a discovery crawl and paired screen/design-system capture by `jobId`, `brand`, or `url`.
+
+### Studio Image & Video Generation (Explicit Spend Caps)
+- `generate_image` — Paid. Generate 1–4 brand images with an explicit `max_cost_usd` cap (always confirm `max_cost_usd` with the user first).
+- `get_generation` — Wait for and retrieve generated image previews, `studio_url`, 1-hour `download_url`, and settled cost.
+- `list_images` / `get_image` — Search saved studio images and retrieve full-res links.
+- `upscale_image` — Free 2× or 4× upscale on BrandBrain's upscaler.
+- `save_to_collection` / `list_collections` — Group generated images into reusable collections.
+- `list_image_models` / `list_provider_keys` / `get_usage` — Check pricing, keys, and monthly allowance.
+- `generate_video` / `get_video` / `list_video_models` — Generate short brand videos using a personal or workspace provider key.
+
+---
+
+## Direct Web Pages
+- Brand profile: `https://brandbrain.dev/brands/<slug>`
+- Captured screens gallery: `https://brandbrain.dev/brands/<slug>/screens?screen=web`
+- Extracted design system: `https://brandbrain.dev/brands/<slug>/design-system`
+- BrandBrain MCP docs: https://brandbrain.dev/docs/connectors
+- Connect UI: https://brandbrain.dev/connect
