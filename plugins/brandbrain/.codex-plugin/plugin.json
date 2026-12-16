@@ -1,6 +1,6 @@
 {
   "name": "brandbrain",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Fetch brand kits, DESIGN.md design systems, and captured UI screens, crawl websites, and generate on-brand images or videos.",
   "author": {
     "name": "BrandBrain",

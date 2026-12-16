@@ -1,11 +1,22 @@
 {
   "name": "brandbrain",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Fetch brand kits, DESIGN.md design systems, and captured UI screens, crawl websites, and generate on-brand images or videos.",
+  "displayName": "BrandBrain",
   "author": {
     "name": "BrandBrain",
     "url": "https://brandbrain.dev"
   },
   "homepage": "https://brandbrain.dev/docs/connectors",
+  "repository": "https://github.com/usebrandbrain/brandbrain",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "brand",
+    "design-system",
+    "design-tokens",
+    "ui-screens",
+    "web-crawl"
+  ],
   "mcpServers": "./.mcp.json"
 }

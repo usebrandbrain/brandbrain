@@ -1,6 +1,6 @@
 ---
 name: brandbrain
-description: "Use the BrandBrain MCP (`brandbrain`) to fetch brand kits (get_brand, search_brands), pull complete design systems in DESIGN.md / CSS / Tailwind / DTCG format (get_brand_design_system), inspect captured desktop/mobile/dark-mode UI screens (get_brand_screens), crawl websites (start_brand_crawl, trace_brand_crawl, get_agent_status; plus start_brand_collection / get_brand_collection on local or operator setups), and generate on-brand images or videos (generate_image with a price cap, get_generation, list_images, get_image, upscale_image, generate_video). Read references/advanced.md only for icon sets, transparent or SVG packs, multi-step graphs and downstream retries."
+description: "Use the BrandBrain MCP (`brandbrain`) to fetch brand kits (get_brand, search_brands), pull complete design systems in DESIGN.md / CSS / Tailwind / DTCG format (get_brand_design_system), inspect captured desktop/mobile/dark-mode UI screens (get_brand_screens), crawl websites (start_brand_crawl, trace_brand_crawl, get_agent_status; plus start_brand_collection / get_brand_collection on local or operator setups), and generate on-brand images or videos (generate_image with a price cap, estimate_image_batch and submit_image_batch for many prompts, get_generation, list_images, get_image, upscale_image, generate_video). Read references/advanced.md only for icon sets, transparent or SVG packs, multi-step graphs and downstream retries."
 ---
 
 # BrandBrain
@@ -31,6 +31,15 @@ generate_image {"prompt":"Matte black water bottle on wet slate, soft morning li
 - `model` defaults to `auto`. Auto ranks the eligible models that fit the cap by who pays (the user's key, then a workspace key, then BrandBrain's server key), then by the provider's default model, then models with a fixed per-image price ahead of token-priced ones, then by price. So auto can pick a fixed-price model over a cheaper token-priced one; `chosen_because` says why. Pass `selection` to change how auto picks (see Model selection below).
 - `count` (1–4) makes several images. Each one is a separate paid run.
 - `quality` defaults to `high`. Never lower it on your own.
+
+### OpenAI image batches
+
+Use a batch when the user has 1–100 separate text prompts and can wait up to 24 hours. Each prompt produces one WebP. Choose Sunburst or Flare and a consistent size and quality. Use a personal or workspace OpenAI key. For a named key, find its `key_id` with `list_provider_keys` and pass that ID in `pay_with`. A key label cannot verify an OpenAI credit balance.
+
+1. Call `estimate_image_batch` with `items` (each has a unique `custom_id` and a `prompt`). Local stdio can instead use `input_file`, an absolute OpenAI image generation JSONL path. Estimates create no project or paid work.
+2. Show the workspace, key, image count, settings and total estimate including prompt allowance. Explain that OpenAI bills actual usage. Obtain explicit approval of the total `max_cost_usd` for this batch. Call `submit_image_batch` once with the same inputs, the returned `quote_id` and that cap.
+3. Keep `project_id` and `batch_id`. Read `get_image_batch` after reconnecting. On a lost response, check `list_image_batches` in that project first. Keep the project, items and variation unchanged. For `outcome_unknown`, reconcile with the original OpenAI account before considering another submission. A new variation or a different project can incur another charge.
+4. Match results by `custom_id`. Check failed rows even when other images succeeded. Use `get_image` with each saved `image_id` or, on local stdio, `export_image_batch` to a new absolute `output_file` ending in `.jsonl`. Use `cancel_image_batch` only on request. Completed work may still be billed.
 
 ## 3. Wait and show
 

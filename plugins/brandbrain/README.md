@@ -1,6 +1,6 @@
 # BrandBrain MCP plugin for Codex and Claude Code
 
-Version 0.3.0. This plugin bundles the unified **`brandbrain`** skill and the hosted `brandbrain`
+Version 0.3.1. This plugin bundles the unified **`brandbrain`** skill and the hosted `brandbrain`
 MCP connector at `https://api.brandbrain.dev/mcp` for brand kits, `DESIGN.md` design systems,
 captured desktop/mobile/dark-mode UI screens, website crawls, and studio image/video generation.
 
@@ -85,6 +85,18 @@ sets, transparent or SVG packs and multi-step workflows; the skill's
   providers, or the server's key) and a spend ceiling set by the connector
   operator. Without a ceiling, paid calls are refused and nothing is charged.
 - Connecting does not start any generation.
+
+## What it sends and where
+
+The plugin runs no hooks, scripts or local servers. Every tool call goes to the
+BrandBrain API at `api.brandbrain.dev` under the account you signed in with.
+Tool arguments include the brand names, slugs or website URLs you ask about,
+image prompts and settings, and the workspace, project and image IDs you work
+with. Crawls you start visit the public website you give and store its brand
+assets and screens in BrandBrain. Generated images and videos are saved in
+your BrandBrain workspace. Paid generation runs through the image or video
+provider your workspace is set up to use, under the price cap shown in each
+call.
 
 ## Connection
 
