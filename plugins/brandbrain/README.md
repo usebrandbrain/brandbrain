@@ -1,6 +1,6 @@
 # BrandBrain MCP plugin for Codex and Claude Code
 
-Version 0.3.1. This plugin bundles the unified **`brandbrain`** skill and the hosted `brandbrain`
+Version 0.4.0. This plugin bundles the unified **`brandbrain`** skill and the hosted `brandbrain`
 MCP connector at `https://api.brandbrain.dev/mcp` for brand kits, `DESIGN.md` design systems,
 captured desktop/mobile/dark-mode UI screens, website crawls, and studio image/video generation.
 
@@ -61,10 +61,23 @@ Using the BrandBrain MCP, pull the full brand kit for vercel: call get_brand, ge
 
 ## Make and find images
 
+Approve the total price cap once for the requested images. Claude can then
+check progress after reconnecting. Keep the receipt from the first call.
+
+```text
+generate_image {"prompt":"A linen lamp in a sunlit reading nook","max_cost_usd":0.05}
+get_generation {"generation_id":"<receipt>"}
+get_generation {"generation_id":"<receipt>","include_results":true}
+```
+
+Copy the returned ID into both reads. Follow `retry_after_seconds` while
+running. Use the last call when finished to retrieve previews, links and cost.
+A timeout during a read can be retried using the same receipt.
+
 | Tool | Use |
 | --- | --- |
 | `generate_image` | Paid. Makes 1–4 images in a studio project. Requires `max_cost_usd`, the most the whole call may cost. |
-| `get_generation` | Waits for a project's runs and returns their images and cost. Never pays. |
+| `get_generation` | Checks a receipt or retrieves finished images and cost. Never pays. |
 | `list_images` | Finds saved images in a workspace, by project or by a title and description search. |
 | `get_image` | Shows one image's prompt, model, cost and links, with one preview. |
 | `save_to_collection`, `list_collections` | Keeps generated images as reusable collections. |
